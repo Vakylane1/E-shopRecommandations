@@ -1,0 +1,126 @@
+{% extends 'catalog/base_auth.html' %}
+
+{% block content %}
+<style>
+.login-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: none;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.login-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+}
+.form-control {
+  border: 2px solid #e9ecef;
+  border-radius: 10px;
+  padding: 12px 15px;
+  font-size: 16px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.form-control:focus {
+  border-color: #ff6f3c;
+  box-shadow: 0 0 0 0.2rem rgba(255, 111, 60, 0.25);
+}
+.input-group-text {
+  background: #f8f9fa;
+  border: 2px solid #e9ecef;
+  border-right: none;
+  border-radius: 10px 0 0 10px;
+}
+.btn-login {
+  background: linear-gradient(135deg, #ff6f3c, #ff9f43);
+  border: none;
+  border-radius: 10px;
+  padding: 12px 30px;
+  font-size: 18px;
+  font-weight: 600;
+  color: white;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.btn-login:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(255, 111, 60, 0.3);
+  background: linear-gradient(135deg, #ff9f43, #ff6f3c);
+}
+.login-title {
+  color: #333;
+  font-weight: 700;
+  margin-bottom: 30px;
+  text-align: center;
+}
+.register-link {
+  text-align: center;
+  margin-top: 20px;
+}
+.register-link a {
+  color: #ff6f3c;
+  text-decoration: none;
+  font-weight: 600;
+}
+.register-link a:hover {
+  text-decoration: underline;
+}
+</style>
+
+<div class="d-flex justify-content-center align-items-center min-vh-50">
+  <div class="col-md-6 col-lg-4">
+    <div class="card login-card p-4">
+      <h2 class="login-title">
+        <i class="bi bi-person-circle me-2"></i>
+        Se connecter
+      </h2>
+      <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label for="{{ form.username.id_for_label }}" class="form-label fw-bold">
+            <i class="bi bi-person-fill me-1"></i>Nom d'utilisateur
+          </label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-person"></i></span>
+            {{ form.username }}
+          </div>
+          {% if form.username.errors %}
+            <div class="text-danger mt-1">
+              {% for error in form.username.errors %}
+                {{ error }}
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+        <div class="mb-4">
+          <label for="{{ form.password.id_for_label }}" class="form-label fw-bold">
+            <i class="bi bi-lock-fill me-1"></i>Mot de passe
+          </label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+            {{ form.password }}
+          </div>
+          {% if form.password.errors %}
+            <div class="text-danger mt-1">
+              {% for error in form.password.errors %}
+                {{ error }}
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+        <div class="d-grid">
+          <button type="submit" class="btn btn-login">
+            <i class="bi bi-box-arrow-in-right me-2"></i>Se connecter
+          </button>
+        </div>
+      </form>
+      <div class="register-link">
+        <p class="mb-0">Pas encore inscrit ?
+          <a href="{% url 'catalog:register' %}">
+            <i class="bi bi-person-plus me-1"></i>Créer un compte
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

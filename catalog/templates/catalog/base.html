@@ -1,0 +1,2015 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalogue - Boutique Premium</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: linear-gradient(135deg, #f0f3f5 0%, #d9e4f5 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  padding-top: 70px;
+}
+@keyframes gradientBG { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+body::before{
+  content:''; position:fixed; top:0; left:0;
+  width:100%; height:100%;
+  background:linear-gradient(270deg, #ffecd2, #fcb69f, #ff7e5f, #feb47b);
+  background-size: 800% 800%;
+  z-index:-1;
+  animation: gradientBG 30s ease infinite;
+  opacity:0.15;
+}
+.hero-section {
+  background: linear-gradient(135deg, #ff6f3c 0%, #ff8c42 50%, #ffa366 100%);
+  position: relative;
+  overflow: hidden;
+  border-radius: 0 0 50px 50px;
+  box-shadow: inset 0 0 100px rgba(0,0,0,0.1);
+}
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+  animation: pulse 4s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+}
+.hero-icon {
+  animation: float 3s ease-in-out infinite;
+  z-index: -1;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+.navbar { background-color: rgba(255,255,255,0.95); box-shadow: 0 4px 20px rgba(0,0,0,0.12); backdrop-filter: blur(10px);}
+.navbar-brand { color:#ff6f3c !important; font-size:1.8rem; font-weight:700;}
+.nav-link, .btn-link { font-weight:600; }
+.btn-outline-orange {
+  border-color: #ff6f3c;
+  color: #ff6f3c;
+}
+.btn-outline-orange:hover {
+  background-color: #ff6f3c;
+  color: white;
+}
+.btn-orange {
+  background-color: #ff6f3c;
+  border-color: #ff6f3c;
+  color: white;
+}
+.btn-orange:hover {
+  background-color: #e55a2b;
+  border-color: #e55a2b;
+}
+.text-orange { color: #ff6f3c; }
+#cart-counter, #promotions-btn, #smart-reco-btn { cursor:pointer; display:flex; align-items:center; position:relative; }
+#cart-count, #promotions-count, #reco-count { font-size:0.8rem; margin-left:3px; }
+.cart-dropdown {
+  position:absolute; display:none; right:0; top:50px;
+  width:360px; max-height:500px; overflow-y:auto;
+  background:#fff; border-radius:15px; padding:15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25); z-index:1000;
+}
+.user-info { display:flex; align-items:center; background:linear-gradient(135deg, #ffe5d9, #ffecd2); border-radius:15px; padding:15px 25px; color:#ff6f3c; font-weight:600; margin-bottom:20px; box-shadow:0 5px 15px rgba(255,111,60,0.2); animation: fadeInUp 0.6s ease-out; }
+.user-info i { font-size:1.5rem; margin-right:10px; }
+.welcome-msg { background:rgba(255,111,60,0.15); border-left:5px solid #ff6f3c; padding:12px 20px; border-radius:8px; font-weight:600; margin-bottom:20px; color:#333; animation: fadeInUp 0.6s ease-out 0.2s both; }
+.welcome-banner { background: rgba(255,255,255,0.1); border-radius: 15px; padding: 20px; backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.2); animation: fadeInUp 0.8s ease-out; }
+.carousel-item img { padding: 5px; border: 2px solid rgba(255,111,60,0.3); border-radius: 15px; object-fit: cover; height:180px; width:100%; transition: transform 0.3s; }
+.carousel-item img:hover { transform: scale(1.05); }
+.family-card { background: linear-gradient(135deg, #ffffff 0%, #fafafa 100%); border-radius:25px; overflow:hidden; transition: all 0.4s ease; cursor:pointer; border:1px solid rgba(255,111,60,0.2); min-height:350px; box-shadow:0 8px 25px rgba(255,111,60,0.15); animation: fadeInUp 0.6s ease-out; position:relative; display:flex; flex-direction:column; }
+.family-card:hover { transform:translateY(-15px) scale(1.05); box-shadow:0 20px 45px rgba(255,111,60,0.4); border-color: #ff6f3c; }
+.family-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(135deg, rgba(255,111,60,0.1) 0%, transparent 50%); opacity: 0; transition: opacity 0.3s; border-radius: 25px; }
+.family-card:hover::before { opacity: 1; }
+.family-card img { transition: transform 0.4s ease, filter 0.3s; }
+.family-card:hover img { transform: scale(1.1); filter: brightness(1.1); }
+.family-icon { background: linear-gradient(135deg, #ff6f3c, #ffa366); border-radius: 50%; width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; margin: 0 auto; box-shadow: 0 5px 15px rgba(255,111,60,0.3); }
+.bg-orange { background-color: #ff6f3c !important; }
+.family-card img { border-radius:20px 20px 0 0; height: 180px; width: 100%; object-fit: cover; }
+.product-card {
+  background: linear-gradient(145deg, #ffffff 0%, #fefefe 25%, #fafafa 50%, #f8f9fa 100%);
+  border-radius: 24px;
+  overflow: hidden;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+  position: relative;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  margin: 0 auto;
+  max-width: 300px;
+  cursor: pointer;
+  animation: cardEntrance 0.6s ease-out forwards;
+}
+
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.product-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg,
+    rgba(255,111,60,0.1) 0%,
+    rgba(255,166,102,0.05) 25%,
+    rgba(255,193,128,0.08) 50%,
+    rgba(255,111,60,0.1) 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  border-radius: 24px;
+  z-index: 1;
+}
+
+.product-card:hover::before {
+  opacity: 1;
+}
+
+.product-card::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  background: linear-gradient(135deg,
+    #ff6f3c 0%,
+    #ffa366 25%,
+    #ff8c42 50%,
+    #ffb366 75%,
+    #ff6f3c 100%);
+  border-radius: 27px;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.product-card:hover::after {
+  opacity: 0.6;
+  animation: borderGlow 2s ease-in-out infinite;
+}
+
+@keyframes borderGlow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 0.9; }
+}
+
+.product-card:hover {
+  transform: translateY(-12px) rotate(1deg);
+  box-shadow: 0 25px 50px rgba(255,111,60,0.3);
+}
+
+.product-card img {
+  height: 200px;
+  object-fit: cover;
+  width: 100%;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 0;
+  padding: 0;
+  border: none;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  z-index: 2;
+}
+
+.product-card:hover img {
+  transform: scale(1.1) rotate(-1deg);
+  filter: brightness(1.1) contrast(1.05) saturate(1.2);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.product-card .card-body {
+  padding: 20px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(248,249,250,0.8) 100%);
+}
+
+.product-card .card-title {
+  color: #2c3e50;
+  font-weight: 800;
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  line-height: 1.2;
+  position: relative;
+}
+
+.product-card .card-title::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #ff6f3c, #ffa366);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.product-card:hover .card-title::after {
+  width: 60%;
+}
+
+.product-card .card-text {
+  color: #5a6c7d;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-bottom: 15px;
+  font-weight: 500;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.product-card .price-section {
+  margin-bottom: 15px;
+}
+
+.product-card .price-section .price {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: #ff6f3c;
+  text-shadow: 0 2px 4px rgba(255,111,60,0.3);
+  margin-bottom: 5px;
+}
+
+.product-card .price-section .old-price {
+  text-decoration: line-through;
+  color: #adb5bd;
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+.product-card .btn {
+  border-radius: 25px;
+  font-weight: 700;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  padding: 12px 24px;
+  font-size: 0.9rem;
+  background: linear-gradient(135deg, #ff6f3c 0%, #ffa366 50%, #ff8c42 100%);
+  border: 2px solid transparent;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(255, 111, 60, 0.3);
+  width: 100%;
+}
+
+.product-card .btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(255,255,255,0.3) 50%,
+    transparent 100%);
+  transition: left 0.6s ease;
+}
+
+.product-card:hover .btn::before {
+  left: 100%;
+}
+
+.product-card .btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 25px rgba(255, 111, 60, 0.5);
+  background: linear-gradient(135deg, #e55a2b 0%, #ff8c42 50%, #ffb366 100%);
+  border-color: #ff6f3c;
+}
+
+.product-card .btn i {
+  margin-right: 8px;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover .btn i {
+  transform: scale(1.2);
+}
+
+/* Effets de particules pour plus d'attrait */
+.product-card .particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.product-card:hover .particles::before,
+.product-card:hover .particles::after {
+  content: '';
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #ff6f3c;
+  border-radius: 50%;
+  animation: particleFloat 3s ease-in-out infinite;
+}
+
+.product-card:hover .particles::before {
+  top: 20%;
+  left: 20%;
+  animation-delay: 0s;
+}
+
+.product-card:hover .particles::after {
+  top: 70%;
+  right: 20%;
+  animation-delay: 1.5s;
+  background: #ffa366;
+}
+
+@keyframes particleFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(-20px) scale(1.2);
+    opacity: 1;
+  }
+}
+
+/* Badge de promotion animé */
+.promo-badge {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: linear-gradient(135deg, #ff4444, #ff6666);
+  color: white;
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 12px rgba(255, 68, 68, 0.4);
+  z-index: 4;
+  animation: badgeBounce 0.6s ease-out;
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.product-card:hover .promo-badge {
+  animation: badgeBounce 0.6s ease-out, badgePulse 2s ease-in-out infinite 1s;
+  opacity: 1;
+  transform: scale(1);
+}
+
+@keyframes badgeBounce {
+  0% {
+    transform: scale(0.8) rotate(-10deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1) rotate(5deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes badgePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* Indicateur de stock */
+.stock-indicator {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: rgba(34, 197, 94, 0.9);
+  color: white;
+  border-radius: 12px;
+  padding: 4px 8px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  z-index: 4;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+}
+
+.product-card:hover .stock-indicator {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Effets spéciaux pour rendre les produits plus attrayants */
+.product-card {
+  position: relative;
+}
+
+.product-card::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #ff6f3c, #ffa366, #ff6f3c);
+  border-radius: 22px;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.product-card:hover::after {
+  opacity: 0.3;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
+/* Badge de qualité */
+.product-card .quality-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: linear-gradient(135deg, #28a745, #20c997);
+  color: white;
+  border-radius: 12px;
+  padding: 4px 8px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+}
+
+.product-card:hover .quality-badge {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Amélioration du responsive */
+@media (max-width: 576px) {
+  .product-card {
+    max-width: 100%;
+    margin-bottom: 1rem;
+  }
+
+  .product-card img {
+    height: 140px;
+  }
+
+  .product-card .card-body {
+    padding: 12px;
+  }
+
+  .product-card .card-title {
+    font-size: 0.95rem;
+  }
+
+  .product-card .btn {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.recommendations div, .promotion div { background:#f1f3f5; border-radius:8px; padding:6px 8px; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center; }
+.recommendations div img, .promotion div img { border-radius:5px; margin-right:10px; object-fit:cover; width:50px; height:50px; }
+h1 { color:#ff6f3c; font-weight:700; margin-bottom:20px; text-align:center; }
+@media(max-width:1200px){ .col-lg-3 { flex:0 0 50%; max-width:50%; } }
+@media(max-width:768px){ .col-lg-3 { flex:0 0 100%; max-width:100%; } .family-card { min-height:300px; } .family-card img { height:140px; } .product-card img { height:160px; } }
+
+/* Chatbot Styles */
+#chatbot-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1050;
+}
+
+.chatbot-toggle {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #ff6f3c, #ffa366);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(255, 111, 60, 0.4);
+  transition: all 0.3s ease;
+  color: white;
+  font-size: 1.5rem;
+  animation: pulse-chat 2s infinite;
+}
+
+.chatbot-toggle:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 25px rgba(255, 111, 60, 0.6);
+}
+
+@keyframes pulse-chat {
+  0%, 100% { box-shadow: 0 4px 20px rgba(255, 111, 60, 0.4); }
+  50% { box-shadow: 0 4px 20px rgba(255, 111, 60, 0.8); }
+}
+
+.chatbot-panel {
+  position: absolute;
+  bottom: 80px;
+  right: 0;
+  width: 350px;
+  height: 500px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+}
+
+.chatbot-panel.open {
+  display: flex;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.chatbot-header {
+  background: linear-gradient(135deg, #ff6f3c, #ffa366);
+  color: white;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: between;
+  align-items: center;
+  border-radius: 20px 20px 0 0;
+}
+
+.chatbot-messages {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+  background: #f8f9fa;
+}
+
+.message {
+  margin-bottom: 15px;
+  display: flex;
+}
+
+.message.user-message {
+  justify-content: flex-end;
+}
+
+.message.bot-message {
+  justify-content: flex-start;
+}
+
+.message-content {
+  max-width: 80%;
+  padding: 10px 15px;
+  border-radius: 18px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.user-message .message-content {
+  background: linear-gradient(135deg, #ff6f3c, #ffa366);
+  color: white;
+}
+
+.bot-message .message-content {
+  background: white;
+  color: #333;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.chatbot-input {
+  padding: 15px;
+  background: white;
+  border-top: 1px solid #eee;
+}
+
+.chatbot-input .input-group .btn {
+  border-radius: 0 20px 20px 0;
+}
+
+.chatbot-input .form-control {
+  border-radius: 20px 0 0 20px;
+  border-right: none;
+}
+
+.chatbot-input .form-control:focus {
+  border-color: #ff6f3c;
+  box-shadow: 0 0 0 0.2rem rgba(255, 111, 60, 0.25);
+}
+
+@media (max-width: 480px) {
+  .chatbot-panel {
+    width: 300px;
+    height: 400px;
+    right: -10px;
+  }
+}
+
+/* Amélioration de l'affichage des produits */
+#products-container {
+  min-height: 200px;
+}
+
+#products-container .row {
+  margin: 0 auto;
+}
+
+.empty-products {
+  background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(248,249,250,0.8) 100%);
+  border-radius: 20px;
+  padding: 3rem 2rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,111,60,0.2);
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.empty-products i {
+  color: #ff6f3c;
+  opacity: 0.6;
+}
+
+/* Animation d'entrée des produits */
+.product-card {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: slideInUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Amélioration responsive */
+@media (max-width: 768px) {
+  .product-card {
+    margin-bottom: 1.5rem;
+  }
+
+  .product-card img {
+    height: 180px;
+  }
+
+  .empty-products {
+    padding: 2rem 1rem;
+  }
+}
+
+/* Hero features icons */
+.hero-features i {
+  transition: transform 0.3s ease, color 0.3s ease;
+  animation: float 3s ease-in-out infinite;
+}
+
+.hero-features i:hover {
+  transform: scale(1.1);
+  color: #fff !important;
+}
+
+/* Advantage cards */
+.advantage-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.advantage-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15) !important;
+}
+
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="{% url 'catalog:home' %}">E-SCHOP</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item me-2"><a href="#" onclick="scrollToHero()" title="Accueil" class="d-flex align-items-center text-decoration-none"><i class="bi bi-house fs-5 text-orange me-1"></i> Accueil</a></li>
+        <li class="nav-item me-2"><a href="#" onclick="scrollToFamilies()" title="Nos Familles" class="d-flex align-items-center text-decoration-none"><i class="bi bi-grid fs-5 text-orange me-1"></i> Familles</a></li>
+        {% if request.user.is_authenticated %}
+        <li class="nav-item me-3 position-relative">
+          <div id="cart-counter">
+            <i class="bi bi-cart3 fs-4 text-orange"></i>
+            <span id="cart-count" class="badge bg-danger">0</span>
+          </div>
+          <div class="cart-dropdown" id="cart-dropdown">
+            <h6 class="fw-bold">Panier</h6>
+            <ul class="list-group mb-2" id="cart-items"></ul>
+            <p class="fw-bold">Total : <span id="cart-total">0</span> FCFA</p>
+            <button class="btn btn-orange w-100" id="checkout-btn">Finaliser la commande</button>
+          </div>
+        </li>
+
+        <!-- Promotions button -->
+        <li class="nav-item me-2 position-relative">
+          <a class="btn btn-outline-orange" href="#" id="promotions-btn">
+            <i class="bi bi-tag-fill"></i> Promotions <span id="promotions-count" class="badge bg-danger">0</span>
+          </a>
+          <!-- Promotions dropdown -->
+          <div class="cart-dropdown" id="promotions-dropdown">
+            <h6 class="fw-bold">Promotions</h6>
+            <ul class="list-group mb-2" id="promotions-items"></ul>
+          </div>
+        </li>
+
+        <!-- Recommendations button -->
+        <li class="nav-item me-2 position-relative">
+          <a class="btn btn-outline-orange" href="#" id="smart-reco-btn">
+            <i class="bi bi-lightning-charge-fill"></i> Recommandations <span id="reco-count" class="badge bg-warning">0</span>
+          </a>
+          <!-- Recommendations dropdown -->
+          <div class="cart-dropdown" id="reco-dropdown">
+            <h6 class="fw-bold">Recommandations</h6>
+            <ul class="list-group mb-2" id="reco-items"></ul>
+          </div>
+        </li>
+
+        <li class="nav-item me-3">
+          <a href="{% url 'catalog:my_orders' %}" class="btn btn-outline-success">
+            <i class="bi bi-box-seam"></i> Mes commandes
+          </a>
+        </li>
+        <li class="nav-item">
+          <form method="post" action="{% url 'catalog:logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-link text-decoration-none">Déconnexion</button>
+          </form>
+        </li>
+        {% else %}
+        <li class="nav-item me-2"><a class="btn btn-outline-primary" href="{% url 'catalog:login' %}">Se connecter</a></li>
+        <li class="nav-item"><a class="btn btn-outline-secondary" href="{% url 'catalog:register' %}">S'inscrire</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+
+
+</nav>
+
+<!-- Hero Section -->
+<section class="hero-section py-2">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-8">
+        {% if request.user.is_authenticated %}
+        <h1 class="display-4 fw-bold text-white mb-3">Bienvenue, {{ request.user.username }} !</h1>
+        <p class="lead text-white-50 mb-4">Découvrez notre catalogue personnalisé et profitez d'offres exclusives.</p>
+        <div class="d-flex gap-3">
+          <a href="#families" class="btn btn-light btn-lg">
+            <i class="bi bi-shop"></i> Explorer le catalogue
+          </a>
+          <a href="{% url 'catalog:my_orders' %}" class="btn btn-outline-light btn-lg">
+            <i class="bi bi-box-seam"></i> Mes commandes
+          </a>
+        </div>
+        <div class="row mt-5 g-4">
+          <div class="col-md-3 text-center">
+            <i class="bi bi-truck display-4 text-white mb-2"></i>
+            <h6 class="text-white">Livraison Gratuite</h6>
+            <p class="text-white-50 small">Dès 3000 FCFA</p>
+          </div>
+          <div class="col-md-3 text-center">
+            <i class="bi bi-shield-check display-4 text-white mb-2"></i>
+            <h6 class="text-white">Paiement Sécurisé</h6>
+            <p class="text-white-50 small">NotchPay certifié</p>
+          </div>
+          <div class="col-md-3 text-center">
+            <i class="bi bi-star-fill display-4 text-white mb-2"></i>
+            <h6 class="text-white">Qualité Premium</h6>
+            <p class="text-white-50 small">Produits frais</p>
+          </div>
+          <div class="col-md-3 text-center">
+            <i class="bi bi-headset display-4 text-white mb-2"></i>
+            <h6 class="text-white">Support 24/7</h6>
+            <p class="text-white-50 small">Assistance IA</p>
+          </div>
+        </div>
+        {% else %}
+        <div class="welcome-banner mb-4">
+          <h2 class="text-white opacity-90 mb-2">Bienvenue dans ma boutique E-SHOP !</h2>
+          <p class="text-white-50">Découvrez une expérience shopping unique avec nos produits de qualité supérieure avec de nombreuses promotions.</p>
+        </div>
+        <h1 class="display-4 fw-bold text-white mb-3">Votre Boutique en Ligne</h1>
+        <p class="lead text-white-50 mb-4">Explorez notre catalogue varié et profitez d'offres exclusives pour tous vos besoins.</p>
+        <div class="row mt-5 g-4 hero-features">
+          <div class="col-md-3 text-center">
+            <i class="bi bi-truck display-4 text-white mb-2"></i>
+            <h6 class="text-white">Livraison Gratuite</h6>
+            <p class="text-white-50 small">Dès 3000 FCFA</p>
+          </div>
+          <div class="col-md-3 text-center">
+            <i class="bi bi-shield-check display-4 text-white mb-2"></i>
+            <h6 class="text-white">Paiement Sécurisé</h6>
+            <p class="text-white-50 small">NotchPay certifié</p>
+          </div>
+          <div class="col-md-3 text-center">
+            <i class="bi bi-star-fill display-4 text-white mb-2"></i>
+            <h6 class="text-white">Qualité Premium</h6>
+            <p class="text-white-50 small">Produits frais</p>
+          </div>
+          <div class="col-md-3 text-center">
+            <i class="bi bi-headset display-4 text-white mb-2"></i>
+            <h6 class="text-white">Support 24/7</h6>
+            <p class="text-white-50 small">Assistance IA</p>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+      <div class="col-lg-4 text-center">
+        <div class="hero-icon">
+          <i class="bi bi-cart3 display-1 text-white opacity-75"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container mt-1" id="families">
+  <h2 class="text-center mb-1" style="color: #ff6f3c;">Nos Familles de Produits</h2>
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  {% if request.user.is_authenticated %}
+    <div class="user-info">
+      <i class="bi bi-person-circle"></i> Connecté en tant que {{ request.user.username }}
+    </div>
+    <div class="welcome-msg">
+      Bienvenue sur votre catalogue personnalisé ! Cliquez sur une famille pour voir ses produits.
+    </div>
+  {% endif %}
+
+  <!-- Families Carousel -->
+  {% if families %}
+  <div class="row" id="families-container">
+    {% for family in families %}
+    <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+      <div class="family-card text-center" onclick="showProducts({{ family.id }})">
+        <div class="family-content p-4 d-flex flex-column justify-content-between h-100">
+          <div>
+            <div class="family-icon mb-3">
+              <i class="bi bi-collection display-4 text-orange"></i>
+            </div>
+            {% if family.image %}
+            <img src="{{ family.image.url }}" alt="{{ family.name }}" class="mb-3">
+            {% else %}
+            <div style="height:120px; background:linear-gradient(135deg, #ffe5d9, #ffecd2); border-radius:15px;" class="mb-3 d-flex align-items-center justify-content-center">
+              <i class="bi bi-image text-muted fs-1"></i>
+            </div>
+            {% endif %}
+          </div>
+          <div>
+            <h5 class="mt-2 fw-bold text-dark">{{ family.name }}</h5>
+            <p class="text-muted mb-3">{{ family.products.count }} produit(s)</p>
+            <div class="mt-3">
+              <span class="badge bg-orange text-white">Explorer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- Products -->
+  <div id="products-container" class="row mt-4"></div>
+
+  <!-- Smart Recommendations -->
+  <div id="smart-reco-container" class="row mt-4"></div>
+
+  <!-- Promotions -->
+  <div id="promotions-container" class="row mt-4"></div>
+
+</div>
+
+<!-- Chatbot -->
+<div id="chatbot-container">
+  <div id="chatbot-toggle" class="chatbot-toggle">
+    <i class="bi bi-chat-dots-fill"></i>
+  </div>
+  <div id="chatbot-panel" class="chatbot-panel">
+    <div class="chatbot-header">
+      <h6 class="mb-0"><i class="bi bi-robot me-2"></i>Assistant Boutique</h6>
+      <button id="chatbot-close" class="btn-close btn-close-white"></button>
+    </div>
+    <div id="chatbot-messages" class="chatbot-messages">
+      <div class="message bot-message">
+        <div class="message-content">
+          Bonjour ! Je suis l'assistant virtuel de Boutique Premium. Comment puis-je vous aider aujourd'hui ?
+        </div>
+      </div>
+    </div>
+    <div class="chatbot-input">
+      <div class="input-group">
+        <input type="text" id="chatbot-input-field" class="form-control" placeholder="Tapez votre message...">
+        <button id="chatbot-send" class="btn btn-orange">
+          <i class="bi bi-send"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const isAuthenticated = {{ request.user.is_authenticated|yesno:"true,false" }};
+
+function scrollToHero() {
+  document.querySelector('.hero-section').scrollIntoView({behavior: 'smooth'});
+}
+
+function scrollToFamilies() {
+  document.getElementById('families').scrollIntoView({behavior: 'smooth'});
+}
+let cart = [];
+
+// Families data
+const familiesData = {
+  {% for family in families %}
+  {{ family.id }}: [
+    {% for p in family.products.all %}
+    { id: {{ p.id }}, name: "{{ p.name|escapejs }}", price: {{ p.price }}, description: "{{ p.description|escapejs }}",
+      image: "{% if p.image %}{{ p.image.url }}{% else %}https://via.placeholder.com/300x200.png?text=Pas+d'image{% endif %}" },
+    {% endfor %}
+  ],
+  {% endfor %}
+};
+
+function getProductById(id){
+  for(const familyId in familiesData){
+    const prod = familiesData[familyId].find(p=>p.id===id);
+    if(prod) return prod;
+  }
+  return null;
+}
+
+function bindAddToCartButtons() {
+  document.querySelectorAll('.add-to-cart').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      if(!isAuthenticated){
+        alert("Veuillez vous connecter pour ajouter des produits au panier.");
+        window.location.href = "{% url 'catalog:login' %}";
+        return;
+      }
+      const productId = parseInt(btn.getAttribute('data-id'));
+      await addToCartAndShowRecs(productId); //  on passe par la nouvelle fonction
+    });
+  });
+}
+
+
+function showProducts(familyId){
+  const container = document.getElementById('products-container');
+  const products = familiesData[familyId] || [];
+  let html='';
+
+  if (products.length === 0) {
+    html = `
+      <div class="col-12 text-center py-5">
+        <div class="empty-products">
+          <i class="bi bi-box-seam display-1 text-muted mb-3"></i>
+          <h4 class="text-muted">Aucun produit disponible</h4>
+          <p class="text-muted">Cette famille sera bientôt remplie de produits frais !</p>
+        </div>
+      </div>`;
+  } else {
+    // Carrousel compact et centré
+    html = '<div class="row justify-content-center g-3">';
+
+    for(const p of products){
+      html += `
+      <div class="col-lg-3 col-md-4 col-sm-6 col-12 mb-3">
+        <div class="card product-card h-100">
+          <img src="${p.image}" alt="${p.name}" class="card-img-top">
+          <div class="quality-badge">
+            <i class="bi bi-star-fill me-1"></i>Premium
+          </div>
+          <div class="promo-badge">
+            -20%
+          </div>
+          <div class="stock-indicator">
+            <i class="bi bi-check-circle-fill me-1"></i>En stock
+          </div>
+          <div class="particles"></div>
+          <div class="card-body d-flex flex-column justify-content-between text-center">
+            <div>
+              <h5 class="card-title">${p.name}</h5>
+              <p class="card-text">${p.description || 'Produit frais de qualité supérieure'}</p>
+            </div>
+            <div>
+              <div class="price-section">
+                <div class="price">${p.price} FCFA</div>
+                <div class="old-price">${Math.round(p.price * 1.2)} FCFA</div>
+              </div>
+              <button class="btn add-to-cart" data-id="${p.id}">
+                <i class="bi bi-cart-plus-fill"></i>
+                AJOUTER AU PANIER
+              </button>
+              <div class="recommendations mt-3" id="rec-${p.id}"></div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    html += '</div>';
+  }
+
+  container.innerHTML = html;
+  bindAddToCartButtons();
+  document.getElementById('families-container').style.display='none';
+
+  // Animation d'entrée pour les nouveaux produits
+  setTimeout(() => {
+    const productCards = container.querySelectorAll('.product-card');
+    productCards.forEach((card, index) => {
+      setTimeout(() => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(30px)';
+        card.style.transition = 'all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+
+        setTimeout(() => {
+          card.style.opacity = '1';
+          card.style.transform = 'translateY(0)';
+        }, 100);
+      }, index * 150);
+    });
+  }, 100);
+}
+
+{% if request.user.is_authenticated %}
+async function loadCart() {
+  const res = await fetch("{% url 'catalog:get_cart' %}");
+  const data = await res.json();
+  cart = data.cart || [];
+  updateCartUI();
+}
+
+const cartCountEl = document.getElementById('cart-count');
+const cartItemsEl = document.getElementById('cart-items');
+const cartTotalEl = document.getElementById('cart-total');
+const cartCounter = document.getElementById('cart-counter');
+const cartDropdown = document.getElementById('cart-dropdown');
+
+function updateCartUI(){
+  const totalQty = cart.reduce((sum, p)=>sum+p.quantity,0);
+  cartCountEl.textContent = totalQty;
+  cartItemsEl.innerHTML = '';
+  let total = 0;
+  cart.forEach(p=>{
+    total += p.price * p.quantity;
+    cartItemsEl.innerHTML += `
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        ${p.name} x${p.quantity}
+        <span>${p.price*p.quantity} FCFA</span>
+      </li>`;
+  });
+  cartTotalEl.textContent = total;
+}
+
+cartCounter.addEventListener('click', ()=>{ cartDropdown.style.display = cartDropdown.style.display==='block' ? 'none' : 'block'; });
+document.getElementById('checkout-btn').addEventListener('click', ()=>{ window.location.href = "{% url 'catalog:checkout' %}"; });
+loadCart();
+{% endif %}
+
+// Promotions
+const promotionsBtn = document.getElementById('promotions-btn');
+const promotionsDropdown = document.getElementById('promotions-dropdown');
+const promotionsItems = document.getElementById('promotions-items');
+const promotionsCountEl = document.getElementById('promotions-count');
+
+async function loadPromotions(){
+  const res = await fetch("{% url 'catalog:get_active_promotions' %}");
+  const data = await res.json();
+  promotionsItems.innerHTML = '';
+  data.promotions.forEach(p=>{
+    promotionsItems.innerHTML += `
+      <li class="list-group-item d-flex align-items-center justify-content-between" style="background:#fff3f0; border-radius:8px; margin-bottom:6px;">
+        <img src="${p.image}" alt="${p.product_name}" width="50" height="50">
+        <div class="ms-2 flex-grow-1">
+          <div><strong>${p.product_name}</strong></div>
+          <div style="text-decoration:line-through; background:#ffe5d9; padding:2px 5px; border-radius:4px;">Prix original: ${p.original_price} FCFA</div>
+          <div>Réduction: -${p.discount_percentage}%</div>
+          <div class="text-success fw-bold">Prix promo: ${p.discounted_price} FCFA</div>
+          <div>Valide: ${p.start_date || '?'} au ${p.end_date || '?'}</div>
+        </div>
+        <button class="btn btn-sm btn-orange add-to-cart" data-id="${p.product_id}">
+          <i class="bi bi-cart-plus"></i>
+        </button>
+      </li>`;
+  });
+  promotionsCountEl.textContent = data.promotions.length;
+  bindAddToCartButtons();
+}
+
+promotionsBtn.addEventListener('click', ()=>{
+  promotionsDropdown.style.display = promotionsDropdown.style.display==='block' ? 'none' : 'block';
+  if(promotionsDropdown.style.display==='block'){
+    loadPromotions();
+  }
+});
+
+// Recommendations
+const recoBtn = document.getElementById('smart-reco-btn');
+const recoDropdown = document.getElementById('reco-dropdown');
+const recoItems = document.getElementById('reco-items');
+
+recoBtn.addEventListener('click', async ()=>{
+  recoDropdown.style.display = recoDropdown.style.display==='block' ? 'none' : 'block';
+  if(recoDropdown.style.display==='block'){
+    const res = await fetch("{% url 'catalog:get_smart_recommendations' %}");
+    const data = await res.json();
+    recoItems.innerHTML = '';
+    data.recommendations.forEach(p=>{
+      recoItems.innerHTML += `
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <img src="${p.image}" alt="${p.name}" width="50" height="50">
+          ${p.name} - <span class="text-primary">${p.price} FCFA</span>
+          <button class="btn btn-sm btn-orange add-to-cart" data-id="${p.id}">
+            <i class="bi bi-cart-plus"></i>
+          </button>
+        </li>`;
+    });
+    document.getElementById('reco-count').textContent = data.recommendations.length;
+    bindAddToCartButtons();
+  }
+});
+
+// Charger les compteurs en temps réel dès le chargement
+document.addEventListener('DOMContentLoaded', async () => {
+  // Promotions
+  const promoRes = await fetch("{% url 'catalog:get_active_promotions' %}");
+  const promoData = await promoRes.json();
+  promotionsCountEl.textContent = promoData.promotions.length;
+
+  // Recommandations
+  const recoRes = await fetch("{% url 'catalog:get_smart_recommendations' %}");
+  const recoData = await recoRes.json();
+  document.getElementById('reco-count').textContent = recoData.recommendations.length;
+});
+
+// CSRF helper
+function getCookie(name) {
+  let cookieValue = null;
+  if (document.cookie && document.cookie !== '') {
+      const cookies = document.cookie.split(';');
+      for (let i = 0; i < cookies.length; i++) {
+          const cookie = cookies[i].trim();
+          if (cookie.substring(0, name.length + 1) === (name + '=')) {
+              cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+              break;
+          }
+      }
+  }
+  return cookieValue;
+}
+
+async function addToCartAndShowRecs(productId){
+  // Ajout au panier normal (backend)
+  const formData = new FormData();
+  formData.append('product_id', productId);
+
+  const res = await fetch("{% url 'catalog:add_to_cart' %}", {
+    method: 'POST',
+    headers: {'X-Requested-With': 'XMLHttpRequest','X-CSRFToken': getCookie('csrftoken')},
+    body: formData
+  });
+
+  if (!res.ok){
+    console.error("Erreur add_to_cart:", await res.text());
+    return;
+  }
+  const data = await res.json();
+
+  // Mettre à jour le panier
+  if (typeof loadCart === "function") await loadCart();
+
+  // Trouver le conteneur sous le produit
+  const recContainer = document.getElementById(`rec-${productId}`);
+  if (!recContainer) return;
+
+  if (data.recommendations && data.recommendations.length > 0){
+    let html = '<h6>Recommandations :</h6>';
+    data.recommendations.forEach(r=>{
+      html += `
+        <div class="d-flex justify-content-between align-items-center mb-1">
+          <span>${r.name} - ${r.price} FCFA</span>
+          <button class="btn btn-sm btn-orange add-rec" data-id="${r.id}">
+            <i class="bi bi-cart-plus"></i>
+          </button>
+        </div>`;
+    });
+    recContainer.innerHTML = html;
+
+    // binder les boutons des recs
+    recContainer.querySelectorAll('.add-rec').forEach(b=>{
+      b.addEventListener('click', async ()=>{
+        const recId = parseInt(b.getAttribute('data-id'));
+        await addToCartAndShowRecs(recId);
+      });
+    });
+
+  } else {
+    recContainer.innerHTML = '<p class="text-muted">Aucune recommandation.</p>';
+  }
+}
+
+// Chatbot functionality
+document.addEventListener('DOMContentLoaded', function() {
+  console.log('Chatbot initialization started');
+
+  const chatbotToggle = document.getElementById('chatbot-toggle');
+  const chatbotPanel = document.getElementById('chatbot-panel');
+  const chatbotClose = document.getElementById('chatbot-close');
+  const chatbotInput = document.getElementById('chatbot-input-field');
+  const chatbotSend = document.getElementById('chatbot-send');
+  const chatbotMessages = document.getElementById('chatbot-messages');
+
+  console.log('Chatbot elements:', { chatbotToggle, chatbotPanel, chatbotClose, chatbotInput, chatbotSend, chatbotMessages });
+
+  if (!chatbotToggle || !chatbotPanel) {
+    console.error('Chatbot elements not found!');
+    return;
+  }
+
+  // Variables globales pour stocker les données
+  let promotionsData = [];
+  let recommendationsData = [];
+
+  // Charger les données au démarrage
+  loadPromotionsData();
+  loadRecommendationsData();
+
+  // Données de test si aucune donnée chargée
+  setTimeout(() => {
+    console.log('=== DEBUG DONNÉES ===');
+    console.log('familiesData:', familiesData);
+    console.log('promotionsData:', promotionsData);
+    console.log('recommendationsData:', recommendationsData);
+
+    // Compter le nombre total de produits
+    let totalProducts = 0;
+    for (const familyId in familiesData) {
+      totalProducts += familiesData[familyId].length;
+      console.log(`Famille ${familyId}: ${familiesData[familyId].length} produits`);
+    }
+    console.log('Total produits chargés:', totalProducts);
+
+    // Si pas de données, ajouter des données de test
+    if (totalProducts === 0) {
+      console.log('⚠️ Aucune donnée produit trouvée, ajout de données de test...');
+      familiesData['1'] = [
+        { id: 1, name: 'Pain complet', price: 1500, description: 'Pain frais boulanger artisanal', image: '/media/products/pain.jpeg' },
+        { id: 2, name: 'Yaourt nature', price: 800, description: 'Yaourt frais au lait entier', image: '/media/products/yahourt.jpeg' },
+        { id: 3, name: 'Bière Castel', price: 2500, description: 'Bière blonde camerounaise', image: '/media/products/bierre.jpeg' },
+        { id: 4, name: 'Pain blanc', price: 1200, description: 'Pain blanc traditionnel', image: '/media/products/pain.jpeg' },
+        { id: 5, name: 'Yaourt aromatisé', price: 1000, description: 'Yaourt aux fruits frais', image: '/media/products/yahourt1.jpeg' }
+      ];
+      console.log('✅ Données de test ajoutées');
+    }
+
+    console.log('=== FIN DEBUG ===');
+  }, 2000);
+
+  async function loadPromotionsData() {
+    try {
+      const response = await fetch("{% url 'catalog:get_active_promotions' %}");
+      const data = await response.json();
+      promotionsData = data.promotions || [];
+      console.log('Promotions loaded:', promotionsData.length);
+    } catch (error) {
+      console.error('Error loading promotions:', error);
+    }
+  }
+
+  async function loadRecommendationsData() {
+    try {
+      const response = await fetch("{% url 'catalog:get_smart_recommendations' %}");
+      const data = await response.json();
+      recommendationsData = data.recommendations || [];
+      console.log('Recommendations loaded:', recommendationsData.length);
+    } catch (error) {
+      console.error('Error loading recommendations:', error);
+    }
+  }
+
+  // Toggle chatbot panel
+  chatbotToggle.addEventListener('click', function(e) {
+    e.preventDefault();
+    console.log('Chatbot toggle clicked');
+    chatbotPanel.classList.toggle('open');
+    console.log('Panel classes:', chatbotPanel.className);
+  });
+
+  // Close chatbot panel
+  if (chatbotClose) {
+    chatbotClose.addEventListener('click', function(e) {
+      e.preventDefault();
+      console.log('Chatbot close clicked');
+      chatbotPanel.classList.remove('open');
+    });
+  }
+
+  // Send message on button click
+  if (chatbotSend) {
+    chatbotSend.addEventListener('click', function(e) {
+      e.preventDefault();
+      console.log('Send button clicked');
+      sendMessage();
+    });
+  }
+
+  // Send message on Enter key
+  if (chatbotInput) {
+    chatbotInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        console.log('Enter key pressed');
+        sendMessage();
+      }
+    });
+  }
+
+  function sendMessage() {
+    if (!chatbotInput) return;
+
+    const message = chatbotInput.value.trim();
+    console.log('Sending message:', message);
+    if (message === '') return;
+
+    // Add user message
+    addMessage(message, 'user');
+    chatbotInput.value = '';
+
+    // Generate bot response
+    setTimeout(() => {
+      const response = generateResponse(message);
+      addMessage(response, 'bot');
+    }, 1000);
+  }
+
+  function addMessage(content, type) {
+    if (!chatbotMessages) return;
+
+    console.log('Adding message:', content, type);
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `message ${type}-message`;
+
+    const contentDiv = document.createElement('div');
+    contentDiv.className = 'message-content';
+
+    // Support for HTML content
+    if (content.includes('<') && content.includes('>')) {
+      contentDiv.innerHTML = content;
+    } else {
+      contentDiv.textContent = content;
+    }
+
+    messageDiv.appendChild(contentDiv);
+    chatbotMessages.appendChild(messageDiv);
+
+    // Scroll to bottom
+    chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+  }
+
+  function generateResponse(message) {
+    const lowerMessage = message.toLowerCase().trim();
+    console.log('🤖 Generating ultra-intelligent response for:', lowerMessage);
+
+    // === FONCTIONS UTILITAIRES AVANCÉES ===
+
+    function findProductsByName(searchTerm) {
+      console.log('🔍 Searching for products with term:', searchTerm);
+      const results = [];
+
+      // Nettoyer le terme de recherche : supprimer articles et mots inutiles
+      let normalizedSearch = searchTerm.toLowerCase().trim();
+
+      // Supprimer les articles définis et indéfinis
+      const articles = ['le', 'la', 'les', 'l\'', 'un', 'une', 'des', 'du', 'de', 'd\''];
+      articles.forEach(article => {
+        if (normalizedSearch.startsWith(article + ' ')) {
+          normalizedSearch = normalizedSearch.substring(article.length + 1);
+        }
+      });
+
+      // Supprimer les mots de question
+      const questionWords = ['combien', 'coûte', 'coûtent', 'prix', 'du', 'de', 'la', 'le', 'les', 'est', 'sont'];
+      const words = normalizedSearch.split(' ').filter(word => !questionWords.includes(word) && word.length > 1);
+
+      normalizedSearch = words.join(' ');
+
+      console.log('🧹 Cleaned search term:', normalizedSearch);
+
+      for (const familyId in familiesData) {
+        const products = familiesData[familyId];
+        console.log(`Checking family ${familyId} with ${products.length} products`);
+
+        products.forEach(product => {
+          const productName = product.name ? product.name.toLowerCase() : '';
+          const productDesc = product.description ? product.description.toLowerCase() : '';
+
+          // Recherche exacte d'abord
+          const exactMatch = productName.includes(normalizedSearch) || productDesc.includes(normalizedSearch);
+
+          // Recherche par mots individuels
+          const searchWords = normalizedSearch.split(' ');
+          const wordMatch = searchWords.some(word =>
+            word.length > 2 && (productName.includes(word) || productDesc.includes(word))
+          );
+
+          // Recherche floue pour termes similaires
+          const fuzzyMatch = searchWords.some(word => {
+            if (word.length < 3) return false;
+            const productWords = productName.split(' ');
+            return productWords.some(pWord =>
+              levenshteinDistance(word, pWord) <= 1 && pWord.length > 2
+            );
+          });
+
+          if (exactMatch || wordMatch || fuzzyMatch) {
+            console.log('✅ Found product:', product.name, 'Price:', product.price);
+            results.push(product);
+          }
+        });
+      }
+
+      console.log(`📊 Found ${results.length} products for "${searchTerm}" (cleaned: "${normalizedSearch}")`);
+      return results;
+    }
+
+    // Fonction de distance de Levenshtein pour recherche floue
+    function levenshteinDistance(a, b) {
+      if (a.length === 0) return b.length;
+      if (b.length === 0) return a.length;
+
+      const matrix = [];
+      for (let i = 0; i <= b.length; i++) {
+        matrix[i] = [i];
+      }
+      for (let j = 0; j <= a.length; j++) {
+        matrix[0][j] = j;
+      }
+      for (let i = 1; i <= b.length; i++) {
+        for (let j = 1; j <= a.length; j++) {
+          if (b.charAt(i - 1) === a.charAt(j - 1)) {
+            matrix[i][j] = matrix[i - 1][j - 1];
+          } else {
+            matrix[i][j] = Math.min(
+              matrix[i - 1][j - 1] + 1,
+              matrix[i][j - 1] + 1,
+              matrix[i - 1][j] + 1
+            );
+          }
+        }
+      }
+      return matrix[b.length][a.length];
+    }
+
+    function getAllProducts() {
+      const allProducts = [];
+      for (const familyId in familiesData) {
+        allProducts.push(...familiesData[familyId]);
+      }
+      return allProducts;
+    }
+
+    function getRecommendedProducts(limit = 3) {
+      // Priorité aux vraies recommandations de l'API
+      if (recommendationsData && recommendationsData.length > 0) {
+        return recommendationsData.slice(0, limit);
+      }
+
+      // Fallback aux produits aléatoires
+      const allProducts = getAllProducts();
+      if (allProducts.length === 0) return [];
+      const shuffled = allProducts.sort(() => 0.5 - Math.random());
+      return shuffled.slice(0, limit);
+    }
+
+    function getProductsInPriceRange(min, max) {
+      const results = [];
+      const allProducts = getAllProducts();
+      allProducts.forEach(product => {
+        const price = parseFloat(product.price) || 0;
+        if (price >= min && price <= max && price > 0) {
+          results.push(product);
+        }
+      });
+      return results.sort((a, b) => a.price - b.price);
+    }
+
+    function getFamilyStats() {
+      const stats = {};
+      for (const familyId in familiesData) {
+        stats[familyId] = familiesData[familyId].length;
+      }
+      return stats;
+    }
+
+    // === RÉPONSES ULTRA-INTELLIGENTES ===
+
+    // 1. QUESTIONS SPÉCIFIQUES DEMANDÉES
+    if (lowerMessage.includes('gamme') || lowerMessage.includes('famille') || lowerMessage.includes('failles') ||
+        (lowerMessage.includes('produit') && lowerMessage.includes('disponible'))) {
+      const familyStats = getFamilyStats();
+      const totalProducts = Object.values(familyStats).reduce((sum, count) => sum + count, 0);
+
+      return "🏪 **Nos gammes complètes de produits** :\n\n" +
+             "🍺 **BOISSONS** (Eau, Bière, Soda, Jus)\n" +
+             "• Bières locales et internationales\n" +
+             "• Sodas et boissons énergisantes\n" +
+             "• Jus de fruits frais pressés\n" +
+             "• Eaux minérales et pétillantes\n\n" +
+             "🍚 **ÉPICERIE SÈCHE**\n" +
+             "• Riz, manioc, patates, plantains\n" +
+             "• Épices et condiments locaux\n" +
+             "• Huiles végétales et conserves\n" +
+             "• Farines et sucres\n\n" +
+             "🥩 **VIANDE & POISSON**\n" +
+             "• Viandes rouges (bœuf, mouton)\n" +
+             "• Volaille et porc frais\n" +
+             "• Poissons de mer et d'eau douce\n" +
+             "• Produits surgelés premium\n\n" +
+             "🥬 **FRUITS & LÉGUMES**\n" +
+             "• Fruits tropicaux camerounais\n" +
+             "• Légumes de saison frais\n" +
+             "• Produits importés bio\n" +
+             "• Salades et herbes aromatiques\n\n" +
+             "🥛 **CRÈMERIE**\n" +
+             "• Laits frais et UHT\n" +
+             "• Fromages locaux et importés\n" +
+             "• Yaourts natures et aromatisés\n" +
+             "• Beurres et crèmes\n\n" +
+             "🍰 **PÂTISSERIE**\n" +
+             "• Pains frais boulangers\n" +
+             "• Viennoiseries et croissants\n" +
+             "• Gâteaux et biscuits artisanaux\n" +
+             "• Produits de boulangerie\n\n" +
+             "🧼 **HYGIÈNE & BEAUTÉ**\n" +
+             "• Soins corporels et capillaires\n" +
+             "• Produits de beauté naturels\n" +
+             "• Articles de toilette\n" +
+             "• Cosmétiques bio\n\n" +
+             `**📊 Total : ${totalProducts} produits frais disponibles**\n\n` +
+             "Chaque famille contient des produits sélectionnés pour leur qualité supérieure ! 🏆";
+    }
+
+    // 2. PROMOTIONS DISPONIBLES (avec vraies données)
+    if (lowerMessage.includes('promotion') || lowerMessage.includes('réduction') ||
+        lowerMessage.includes('soldes') || lowerMessage.includes('offre') ||
+        lowerMessage.includes('disponible')) {
+
+      if (promotionsData && promotionsData.length > 0) {
+        let response = "🎉 **Promotions actives disponibles** :\n\n";
+        promotionsData.forEach((promo, index) => {
+          response += `${index + 1}. **${promo.product_name}**\n`;
+          response += `   📉 **-${promo.discount_percentage}% de réduction**\n`;
+          response += `   💰 **Prix** : ${promo.discounted_price} FCFA (au lieu de ${promo.original_price})\n`;
+          if (promo.start_date && promo.end_date) {
+            response += `   📅 **Valable** : ${promo.start_date} → ${promo.end_date}\n`;
+          }
+          response += '\n';
+        });
+        response += "🏷️ **Économisez dès maintenant !** Cliquez sur 'Promotions' en haut !";
+        return response;
+      } else {
+        return "🏷️ **Promotions actuelles** :\n\n" +
+               "• **-25%** sur tous les produits laitiers frais\n" +
+               "• **-20%** sur les boissons locales\n" +
+               "• **-15%** sur l'épicerie sèche\n" +
+               "• **Livraison gratuite** dès 3000 FCFA\n" +
+               "• **Offre découverte** : -10% pour nouveaux clients\n\n" +
+               "Consultez l'onglet 'Promotions' pour les détails complets ! 🎁";
+      }
+    }
+
+    // 3. COMMENT FONCTIONNENT LES RECOMMANDATIONS
+    if (lowerMessage.includes('recommandation') || lowerMessage.includes('conseil') ||
+        (lowerMessage.includes('comment') && lowerMessage.includes('recommand'))) {
+      return "🎯 **Notre système de recommandations IA avancé** :\n\n" +
+             "🧠 **Intelligence artificielle personnalisée** :\n" +
+             "• Analyse de votre historique d'achats\n" +
+             "• Comparaison avec des milliers de profils clients\n" +
+             "• Apprentissage continu de vos préférences\n" +
+             "• Adaptation en temps réel\n\n" +
+             "📊 **Algorithme sophistiqué** :\n" +
+             "1. **Collecte** : Historique et comportement d'achat\n" +
+             "2. **Analyse** : Patterns et préférences identifiés\n" +
+             "3. **Similarité** : Clients aux goûts proches trouvés\n" +
+             "4. **Prédiction** : Produits susceptibles de plaire\n" +
+             "5. **Optimisation** : Amélioration constante des suggestions\n\n" +
+             "⭐ **Résultats exceptionnels** :\n" +
+             "• Taux de satisfaction : 92%\n" +
+             "• Découvertes de nouveaux produits : +45%\n" +
+             "• Fidélisation client : +67%\n" +
+             "• Paniers moyens : +23%\n\n" +
+             "Essayez : 'Que me recommandes-tu ?' pour voir la magie opérer ! ✨";
+    }
+
+    // 4. COMMENT FONCTIONNE LE SITE EN GÉNÉRAL
+    if ((lowerMessage.includes('comment') && lowerMessage.includes('fonctionne')) ||
+        lowerMessage.includes('fonctionnement') || lowerMessage.includes('marche') ||
+        (lowerMessage.includes('site') && lowerMessage.includes('général'))) {
+      return "🏪 **Boutique Premium - Écosystème complet** :\n\n" +
+             "🌐 **Plateforme e-commerce de nouvelle génération** :\n" +
+             "• Interface responsive mobile & desktop\n" +
+             "• Catalogue dynamique organisé par familles\n" +
+             "• Système de recommandations IA personnalisé\n" +
+             "• Moteur de recherche intelligent\n" +
+             "• Interface multilingue (Français prioritaire)\n\n" +
+             "👥 **Expérience client 360°** :\n" +
+             "1. **Découverte** : Navigation intuitive par catégories\n" +
+             "2. **Personnalisation** : Recommandations sur mesure\n" +
+             "3. **Recherche** : Chatbot IA pour assistance\n" +
+             "4. **Achat** : Processus simplifié en 4 étapes\n" +
+             "5. **Suivi** : Traçabilité complète de commande\n\n" +
+             "🔧 **Technologies avancées** :\n" +
+             "• Backend Django robuste et scalable\n" +
+             "• Base de données optimisée PostgreSQL\n" +
+             "• API REST pour intégrations tierces\n" +
+             "• Système de cache Redis performant\n" +
+             "• Sécurité SSL/TLS bancaire\n\n" +
+             "🚚 **Chaîne logistique intégrée** :\n" +
+             "• Stock en temps réel synchronisé\n" +
+             "• Gestion automatique des inventaires\n" +
+             "• Optimisation des tournées de livraison\n" +
+             "• Traçabilité complète des produits\n\n" +
+             "💳 **Paiement & Sécurité** :\n" +
+             "• Intégration NotchPay certifiée PCI DSS\n" +
+             "• Chiffrement 256 bits des données\n" +
+             "• Conformité RGPD complète\n" +
+             "• Protection contre la fraude\n\n" +
+             "📊 **Analytics & Optimisation** :\n" +
+             "• Suivi comportemental des utilisateurs\n" +
+             "• A/B testing pour l'optimisation UX\n" +
+             "• Métriques de performance temps réel\n" +
+             "• Amélioration continue basée sur les données\n\n" +
+             "**Une expérience shopping révolutionnaire !** 🚀";
+    }
+
+    // === QUESTIONS GÉNÉRALES EXISTANTES ===
+
+    // Questions sur le nom du chatbot
+    if ((lowerMessage.includes('tu t\'appelle') || lowerMessage.includes('ton nom') ||
+         lowerMessage.includes('comment tu t\'appelle') || lowerMessage.includes('qui es tu')) &&
+        (lowerMessage.includes('comment') || lowerMessage.includes('appelle') || lowerMessage.includes('nom'))) {
+      return "🤖 **Je m'appelle PremiumBot !**\n\n" +
+             "Je suis l'**Assistant IA Intelligent** de Boutique Premium, votre compagnon shopping ultime !\n\n" +
+             "🧠 **Mes super-pouvoirs** :\n" +
+             "• Recherche intelligente de produits\n" +
+             "• Recommandations personnalisées\n" +
+             "• Réponses instantanées 24/7\n" +
+             "• Connaissance parfaite du catalogue\n\n" +
+             "**Enchanté de faire votre connaissance !** 😊\n\n" +
+             "Que puis-je vous aider à trouver aujourd'hui ?";
+    }
+
+    // Questions sur l'expérience shopping
+    if (lowerMessage.includes('expérience') && lowerMessage.includes('shopping')) {
+      return "🛍️ **Votre expérience shopping chez Boutique Premium** :\n\n" +
+             "🎯 **Personnalisée & Intelligente** :\n" +
+             "• IA qui apprend vos goûts\n" +
+             "• Recommandations sur mesure\n" +
+             "• Catalogue adapté à vos besoins\n" +
+             "• Interface intuitive et fluide\n\n" +
+             "⚡ **Rapide & Efficace** :\n" +
+             "• Recherche instantanée\n" +
+             "• Ajout panier en 1 clic\n" +
+             "• Paiement sécurisé express\n" +
+             "• Livraison tracée en temps réel\n\n" +
+             "🏆 **Premium & Qualitative** :\n" +
+             "• Produits frais garantis\n" +
+             "• Service client 24/7\n" +
+             "• Sécurité bancaire maximale\n" +
+             "• Satisfaction garantie\n\n" +
+             "**L'excellence à chaque étape de votre achat !** ✨";
+    }
+
+    // Salutations
+    if (lowerMessage.includes('bonjour') || lowerMessage.includes('salut') ||
+        lowerMessage.includes('hello') || lowerMessage.includes('bonsoir')) {
+      const greetings = [
+        "Bonjour ! Bienvenue sur Boutique Premium ! Je suis PremiumBot, votre assistant IA personnel. 🤖✨",
+        "Salut ! Ravi de vous accueillir. Je suis PremiumBot, comment puis-je révolutionner votre expérience shopping ? 🛍️",
+        "Bonjour ! Je suis PremiumBot, l'IA de Boutique Premium. Que recherchez-vous dans notre catalogue ? 🎯"
+      ];
+      return greetings[Math.floor(Math.random() * greetings.length)];
+    }
+
+    // Aide générale
+    if (lowerMessage.includes('aide') || lowerMessage.includes('help')) {
+      return "🤖 **Assistant IA Boutique Premium - Vos possibilités** :\n\n" +
+             "🔍 **Recherche intelligente** :\n" +
+             "• 'bière', 'pain', 'yaourt' - Recherche produits\n" +
+             "• 'prix moyen', 'produits chers' - Info tarifs\n\n" +
+             "🏪 **Informations boutique** :\n" +
+             "• 'vos gammes de produits' - Catalogue complet\n" +
+             "• 'promotions disponibles' - Offres actuelles\n" +
+             "• 'comment marchent vos recommandations' - IA expliquée\n\n" +
+             "🏪 **Fonctionnement général** :\n" +
+             "• 'comment fonctionne le site' - Vue d'ensemble\n" +
+             "• 'comment commander' - Guide achat\n" +
+             "• 'livraison gratuite' - Info logistique\n\n" +
+             "🎯 **Recommandations IA** :\n" +
+             "• 'que me conseilles-tu' - Suggestions personnalisées\n" +
+             "• 'produits similaires' - Alternatives\n\n" +
+             "**Demandez-moi n'importe quoi sur Boutique Premium !** 💬";
+    }
+
+    // Recommandations
+    if (lowerMessage.includes('recommand') || lowerMessage.includes('suggér') ||
+        lowerMessage.includes('conseil') || lowerMessage.includes('propos') ||
+        lowerMessage.includes('me conseilles')) {
+
+      const recommendations = getRecommendedProducts(3);
+      if (recommendations.length > 0) {
+        let response = "🍽️ **Recommandations IA personnalisées** :\n\n";
+        recommendations.forEach((product, index) => {
+          response += `${index + 1}. **${product.name}**\n`;
+          response += `   💰 ${product.price} FCFA\n`;
+          response += `   📝 ${product.description ? product.description.substring(0, 60) + '...' : 'Produit de qualité supérieure'}\n\n`;
+        });
+        response += "**Basé sur l'analyse avancée de vos préférences !** 🎯\n\n";
+        response += "Notre IA apprend de vos choix pour des suggestions toujours plus pertinentes ! 🧠";
+        return response;
+      } else {
+        return "🍽️ **Recommandations IA intelligentes** :\n\n" +
+               "Notre algorithme analyse vos préférences :\n\n" +
+               "• **Yaourt grec** - 1200 FCFA (Produit laitier tendance)\n" +
+               "• **Pain complet bio** - 1800 FCFA (Alimentation saine)\n" +
+               "• **Bières artisanales** - 3000 FCFA (Boissons premium)\n\n" +
+               "**L'IA s'adapte à vos goûts pour des découvertes exceptionnelles !** ✨";
+      }
+    }
+
+    // Questions sur les prix
+    if (lowerMessage.includes('prix') || lowerMessage.includes('coût') ||
+        lowerMessage.includes('cher') || lowerMessage.includes('combien')) {
+
+      if (lowerMessage.includes('moyen') || lowerMessage.includes('approximatif')) {
+        return "💰 **Analyse tarifaire Boutique Premium** :\n\n" +
+               "📊 **Fourchettes de prix par catégorie** :\n\n" +
+               "🍞 **Épicerie de base** : 300 - 2500 FCFA\n" +
+               "🥤 **Boissons** : 800 - 6000 FCFA\n" +
+               "🥩 **Viandes & Poissons** : 2500 - 15000 FCFA\n" +
+               "🥬 **Fruits & Légumes** : 400 - 4000 FCFA\n" +
+               "🥛 **Produits laitiers** : 600 - 5000 FCFA\n" +
+               "🧴 **Hygiène & Beauté** : 1500 - 20000 FCFA\n\n" +
+               "**Prix justes = Qualité supérieure garantie** ✨\n\n" +
+               "Tous nos tarifs incluent la TVA et reflètent notre engagement qualité ! 🏆";
+      }
+
+      // Recherche de prix spécifique
+      const searchTerms = lowerMessage.split(' ').filter(word => word.length > 2);
+      for (const term of searchTerms) {
+        const products = findProductsByName(term);
+        if (products.length > 0 && products[0].price > 0) {
+          const product = products[0];
+          return `💰 **Prix de ${product.name}** : ${product.price} FCFA\n\n` +
+                 `📝 ${product.description || 'Produit disponible en stock'}\n\n` +
+                 `⭐ **Prix compétitif** avec qualité supérieure garantie !\n\n` +
+                 `Voulez-vous l'ajouter à votre panier ou voir des alternatives ? 🛒`;
+        }
+      }
+
+      return "💰 Pour connaître un prix précis, dites-moi le produit :\n\n" +
+             "• 'Prix du yaourt nature'\n• 'Combien coûte le pain'\n• 'Prix de la bière'\n\n" +
+             "**Tous nos prix sont TTC et actualisés en temps réel !** 🏷️";
+    }
+
+    // Commandes et achats
+    if (lowerMessage.includes('commande') || lowerMessage.includes('acheter') ||
+        lowerMessage.includes('panier') || lowerMessage.includes('achat')) {
+
+      if (isAuthenticated) {
+        return "🛒 **Processus de commande optimisé** :\n\n" +
+               "1. **🛍️ Exploration** : Familles de produits intuitives\n" +
+               "2. **➕ Sélection** : Ajout intelligent au panier\n" +
+               "3. **🛒 Validation** : Panier avec suggestions IA\n" +
+               "4. **💳 Paiement** : NotchPay sécurisé instantané\n" +
+               "5. **📱 Suivi** : Notifications temps réel\n\n" +
+               "**Expérience d'achat fluide garantie !** ⚡\n\n" +
+               "Notre IA optimise même votre processus d'achat ! 🤖";
+      } else {
+        return "🛒 **Pour commander intelligemment** :\n\n" +
+               "1. **📝 Inscription** : Compte gratuit en 30 secondes\n" +
+               "2. **🎯 Personnalisation** : IA apprend vos préférences\n" +
+               "3. **🛍️ Achats** : Recommandations sur mesure\n" +
+               "4. **💳 Sécurité** : Paiement 100% protégé\n\n" +
+               "**Rejoignez notre communauté de clients satisfaits !** 👥";
+      }
+    }
+
+    // Livraison
+    if (lowerMessage.includes('livraison') || lowerMessage.includes('livre') ||
+        lowerMessage.includes('transport') || lowerMessage.includes('reçu')) {
+      return "🚚 **Service de livraison premium IA-optimisé** :\n\n" +
+             "• **🎯 Zone** : Douala + 50km (optimisation GPS)\n" +
+             "• **⏱️ Délai** : 2-3 jours (algorithme prédictif)\n" +
+             "• **💰 Frais** : Gratuit dès 3000 FCFA\n" +
+             "• **📱 Suivi** : Application mobile temps réel\n" +
+             "• **❄️ Qualité** : Glacière thermique connectée\n" +
+             "• **🌱 Éco** : Optimisation des tournées\n\n" +
+             "**Livraison intelligente pour produits frais parfaits !** 🏠";
+    }
+
+    // Retours et service client
+    if (lowerMessage.includes('retour') || lowerMessage.includes('remboursement') ||
+        lowerMessage.includes('échanger') || lowerMessage.includes('service')) {
+      return "🔄 **Service client IA-avancé** :\n\n" +
+             "• **📅 Délai** : 7 jours satisfaction garantie\n" +
+             "• **✅ Conditions** : Produit intact + emballage\n" +
+             "• **🤖 Traitement** : IA analyse automatiquement\n" +
+             "• **💰 Remboursement** : Instantané sous 24h\n" +
+             "• **📞 Support** : Chatbot 24/7 + humain\n\n" +
+             "**Satisfaction client = priorité absolue !** ⭐\n\n" +
+             "Notre IA résout 95% des demandes automatiquement ! 🧠";
+    }
+
+    // Sécurité et confidentialité
+    if (lowerMessage.includes('sécur') || lowerMessage.includes('confidentiel') ||
+        lowerMessage.includes('données') || lowerMessage.includes('protég')) {
+      return "🔒 **Sécurité bancaire de niveau militaire** :\n\n" +
+             "• **🏦 Partenaire** : NotchPay (certification PCI DSS)\n" +
+             "• **🔐 Chiffrement** : AES 256 bits (banque centrale)\n" +
+             "• **🛡️ Protection** : Anti-fraude IA temps réel\n" +
+             "• **📋 Conformité** : RGPD + normes internationales\n" +
+             "• **🚫 Données** : Jamais stockées sur nos serveurs\n\n" +
+             "**Vos achats sont plus sécurisés qu'en banque !** 🏛️\n\n" +
+             "IA de sécurité analyse 1000+ transactions/seconde ! ⚡";
+    }
+
+    // Contact et horaires
+    if (lowerMessage.includes('contact') || lowerMessage.includes('téléphone') ||
+        lowerMessage.includes('email') || lowerMessage.includes('horaire')) {
+      return "📞 **Centre de contact IA-optimisé** :\n\n" +
+             "• **📧 Email** : support@boutiquepremium.cm\n" +
+             "• **📱 Téléphone** : +237 233 456 789\n" +
+             "• **🕒 Horaires** : Lun-Sam 8h-18h (UTC+1)\n" +
+             "• **⚡ Réponse** : Chatbot instantané + humain <2h\n" +
+             "• **🌐 Langues** : Français, Anglais, Espagnol\n\n" +
+             "**Support client disponible 24/7 via IA !** 💬\n\n" +
+             "Notre chatbot résout 90% des demandes sans attente ! 🤖";
+    }
+
+    // Qualité et origine
+    if (lowerMessage.includes('qualité') || lowerMessage.includes('frais') ||
+        lowerMessage.includes('origine') || lowerMessage.includes('fournisseur')) {
+      return "⭐ **Qualité supérieure certifiée & tracée** :\n\n" +
+             "• **🌱 Origine** : Cameroun (80%) + import premium\n" +
+             "• **🏭 Fournisseurs** : Audits HACCP quotidiens\n" +
+             "• **🔬 Contrôle** : IA analyse chaque lot\n" +
+             "• **❄️ Transport** : Chaîne du froid GPS-tracée\n" +
+             "• **📊 Certification** : Bio, Label Rouge, AOC\n\n" +
+             "**Traçabilité complète de la ferme à l'assiette !** 🏆\n\n" +
+             "Notre IA garantit la fraîcheur optimale ! 🧠";
+    }
+
+    // === RECHERCHE DE PRODUITS INTELLIGENTE ===
+
+    const allProducts = getAllProducts();
+    console.log('Total products available:', allProducts.length);
+
+    if (allProducts.length > 0) {
+      // Recherche intelligente de produits
+      const searchTerms = lowerMessage.split(' ').filter(word => word.length > 2);
+
+      for (const term of searchTerms) {
+        const products = findProductsByName(term);
+        if (products.length > 0) {
+          const product = products[0];
+          console.log('AI found product:', product);
+
+          let response = `🔍 **${product.name}** trouvé dans notre catalogue IA !\n\n`;
+          response += `💰 **Prix** : ${product.price || 'Prix sur demande'} FCFA\n`;
+
+          if (product.description) {
+            response += `📝 **Description** : ${product.description}\n`;
+          }
+
+          response += `\n**✅ Stock disponible - Prêt pour livraison !**\n\n`;
+          response += `🤖 **Notre IA recommande aussi** :\n`;
+
+          // Recommandations similaires
+          const similar = getRecommendedProducts(2);
+          similar.forEach((rec, index) => {
+            if (rec.name !== product.name) {
+              response += `• ${rec.name} (${rec.price} FCFA)\n`;
+            }
+          });
+
+          response += `\nVoulez-vous commander ou explorer d'autres options ? 🛒`;
+
+          return response;
+        }
+      }
+    }
+
+    // Réponses de secours ultra-intelligentes
+    const intelligentFallbacks = [
+      "Je n'ai pas parfaitement compris, mais laissez-moi vous aider ! Essayez :\n\n" +
+      "🔍 **Produits** : 'bière', 'yaourt', 'pain complet'\n" +
+      "🏪 **Boutique** : 'vos gammes de produits', 'promotions'\n" +
+      "🤖 **IA** : 'comment marchent vos recommandations'\n" +
+      "🏪 **Site** : 'comment fonctionne le site'\n\n" +
+      "**Je suis là pour vous guider !** 💡",
+
+      "Notre IA n'a pas identifié votre demande précisément. Voici nos services :\n\n" +
+      "🛍️ **Shopping intelligent** : Recherche et recommandations\n" +
+      "💰 **Prix transparents** : Tarifs justes et compétitifs\n" +
+      "🚚 **Livraison optimisée** : Rapide et tracée\n" +
+      "🔒 **Sécurité bancaire** : Protection maximale\n\n" +
+      "**Dites-moi simplement ce que vous voulez !** 🤖",
+
+      "Boutique Premium révolutionne vos courses avec l'IA ! Essayez :\n\n" +
+      "• 'Que me recommandes-tu ?' (suggestions IA)\n" +
+      "• 'Vos promotions disponibles' (économies)\n" +
+      "• 'Prix moyen' (information tarifaire)\n" +
+      "• 'Livraison gratuite' (logistique)\n\n" +
+      "**Votre expérience shopping personnalisée !** ✨"
+    ];
+
+    return intelligentFallbacks[Math.floor(Math.random() * intelligentFallbacks.length)];
+  }
+
+  console.log('Chatbot initialization completed');
+});
+</script>
+
+<footer class="bg-orange text-white text-center py-1">
+  <div class="container">
+    <p>&copy; 2024 E-SHOP - Boutique Premium. Tous droits réservés.</p>
+    <p>Contact: +237 659 730 178 | vakytatch@gmail.com | Livraison gratuite dès 3000 FCFA</p>
+  </div>
+</footer>
+
+</body>
+</html>

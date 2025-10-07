@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Résumé de la commande</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-5">
+  <h1>Résumé de votre commande</h1>
+  <ul class="list-group mb-3">
+    {% for item in order.items.all %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        {{ item.product.name }} x {{ item.quantity }}
+        <span>{{ item.price|floatformat:0 }} FCFA</span>
+        <span class="badge {% if order.is_ordered %}bg-success{% else %}bg-danger{% endif %}">
+          {% if order.is_ordered %}Géré{% else %}En attente{% endif %}
+        </span>
+      </li>
+    {% endfor %}
+  </ul>
+  <p><strong>Total :</strong> {{ order.total_price|floatformat:0 }} FCFA</p>
+</div>
+</body>
+</html>

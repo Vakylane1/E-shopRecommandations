@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalogue - Authentification</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: linear-gradient(135deg, #f0f3f5 0%, #d9e4f5 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+@keyframes gradientBG { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+body::before{
+  content:''; position:fixed; top:0; left:0;
+  width:100%; height:100%;
+  background:linear-gradient(270deg, #ffecd2, #fcb69f, #ff7e5f, #feb47b);
+  background-size: 800% 800%;
+  z-index:-1;
+  animation: gradientBG 30s ease infinite;
+  opacity:0.15;
+}
+.navbar { background-color: #fff; box-shadow: 0 4px 20px rgba(0,0,0,0.12);}
+.navbar-brand { color:#ff6f3c !important; font-size:1.8rem; font-weight:700;}
+.nav-link, .btn-link { font-weight:600; }
+</style>
+</head>
+<body>
+
+<!-- Navbar complète (adaptée de base.html) -->
+<nav class="navbar navbar-expand-lg navbar-light mb-4">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="{% url 'catalog:home' %}">Boutique Premium</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-center">
+
+        {% if request.user.is_authenticated %}
+        <!-- Panier -->
+        <li class="nav-item me-3 position-relative">
+          <div id="cart-counter">
+            <i class="bi bi-cart3 fs-4 text-primary"></i>
+            <span id="cart-count" class="badge bg-danger">0</span>
+          </div>
+          <div class="cart-dropdown" id="cart-dropdown">
+            <h6 class="fw-bold">Panier</h6>
+            <ul class="list-group mb-2" id="cart-items"></ul>
+            <p class="fw-bold">Total : <span id="cart-total">0</span> FCFA</p>
+            <button class="btn btn-primary w-100" id="checkout-btn">Finaliser la commande</button>
+          </div>
+        </li>
+
+        <!-- Promotions -->
+        <li class="nav-item me-2 position-relative">
+          <a class="btn btn-outline-danger" href="#" id="promotions-btn">
+            <i class="bi bi-tag-fill"></i> Promotions <span id="promotions-count" class="badge bg-danger">0</span>
+          </a>
+        </li>
+
+        <!-- Recommandations -->
+        <li class="nav-item me-2 position-relative">
+          <a class="btn btn-outline-warning" href="#" id="smart-reco-btn">
+            <i class="bi bi-lightning-charge-fill"></i> Recommandations <span id="reco-count" class="badge bg-warning">0</span>
+          </a>
+        </li>
+
+        <li class="nav-item me-3">
+          <a href="{% url 'catalog:my_orders' %}" class="btn btn-outline-success">
+            <i class="bi bi-box-seam"></i> Mes commandes
+          </a>
+        </li>
+        <li class="nav-item">
+          <form method="post" action="{% url 'catalog:logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-link text-decoration-none">Déconnexion</button>
+          </form>
+        </li>
+
+        {% else %}
+        <li class="nav-item me-2"><a class="btn btn-outline-primary" href="{% url 'catalog:login' %}">Se connecter</a></li>
+        <li class="nav-item"><a class="btn btn-outline-secondary" href="{% url 'catalog:register' %}">S'inscrire</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+
+  <!-- Dropdowns -->
+  <div class="cart-dropdown" id="promotions-dropdown">
+    <h6 class="fw-bold">Promotions</h6>
+    <ul class="list-group mb-2" id="promotions-items"></ul>
+  </div>
+
+  <div class="cart-dropdown" id="reco-dropdown">
+    <h6 class="fw-bold">Recommandations</h6>
+    <ul class="list-group mb-2" id="reco-items"></ul>
+  </div>
+</nav>
+
+<!-- Messages Django -->
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+      {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<!-- Contenu -->
+<div class="container mt-4">
+  {% block content %}{% endblock %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- JS Panier / Promos / Recos -->
+<script>
+const isAuthenticated = {{ request.user.is_authenticated|yesno:"true,false" }};
+let cart = [];
+
+{% if request.user.is_authenticated %}
+async function loadCart() {
+  const res = await fetch("{% url 'catalog:get_cart' %}");
+  const data = await res.json();
+  cart = data.cart || [];
+  updateCartUI();
+}
+
+const cartCountEl = document.getElementById('cart-count');
+const cartItemsEl = document.getElementById('cart-items');
+const cartTotalEl = document.getElementById('cart-total');
+const cartCounter = document.getElementById('cart-counter');
+const cartDropdown = document.getElementById('cart-dropdown');
+
+function updateCartUI(){
+  const totalQty = cart.reduce((sum, p)=>sum+p.quantity,0);
+  cartCountEl.textContent = totalQty;
+  cartItemsEl.innerHTML = '';
+  let total = 0;
+  cart.forEach(p=>{
+    total += p.price * p.quantity;
+    cartItemsEl.innerHTML += `
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        ${p.name} x${p.quantity}
+        <span>${p.price*p.quantity} FCFA</span>
+      </li>`;
+  });
+  cartTotalEl.textContent = total;
+}
+
+cartCounter.addEventListener('click', ()=>{ 
+  cartDropdown.style.display = cartDropdown.style.display==='block' ? 'none' : 'block'; 
+});
+document.getElementById('checkout-btn').addEventListener('click', ()=>{ 
+  window.location.href = "{% url 'catalog:checkout' %}"; 
+});
+loadCart();
+{% endif %}
+
+// Promotions
+const promotionsBtn = document.getElementById('promotions-btn');
+const promotionsDropdown = document.getElementById('promotions-dropdown');
+const promotionsItems = document.getElementById('promotions-items');
+const promotionsCountEl = document.getElementById('promotions-count');
+
+promotionsBtn?.addEventListener('click', ()=>{
+  promotionsDropdown.style.display = promotionsDropdown.style.display==='block' ? 'none' : 'block';
+});
+
+// Recommandations
+const recoBtn = document.getElementById('smart-reco-btn');
+const recoDropdown = document.getElementById('reco-dropdown');
+const recoItems = document.getElementById('reco-items');
+
+recoBtn?.addEventListener('click', ()=>{
+  recoDropdown.style.display = recoDropdown.style.display==='block' ? 'none' : 'block';
+});
+</script>
+
+</body>
+</html>
